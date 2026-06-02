@@ -20,16 +20,16 @@ cd olypack
 
 Steps which only need to be done once per computer rather than once per TST cycle:
 
+- Install [`uv`](https://docs.astral.sh/uv/):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 - Obtain the required sty files:
 
 ```bash
 ./install_sty.sh
-```
-
-- Install jinja2:
-
-```bash
-pip install jinja2
 ```
 
 ## Commands

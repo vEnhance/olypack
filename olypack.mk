@@ -6,11 +6,11 @@ test: test/final-probs-encrypted.pdf test/final-solns-encrypted.pdf
 receipt: output/receipt.html
 
 shuffle:
-	python3 olypack/shuffle-packet.py
+	uv run olypack/shuffle-packet.py
 
 packet/data-index.tex packet/data-probs.tex packet/data-solns.tex: olypack/produce-packet.py data.yaml $(wildcard source/*.tex)
 	mkdir -p output/
-	python3 $<
+	uv run $<
 
 packet/internal-NO-SEND-probs.pdf: packet/internal-NO-SEND-probs.tex \
 	packet/data-probs.tex packet/data-index.tex \
@@ -42,7 +42,7 @@ final-report/final-NO-SEND-report.pdf: final-report/final-NO-SEND-report.tex fin
 
 .PHONY: final-report-materials
 final-report-materials: olypack/produce-scores.py
-	python3 olypack/produce-scores.py
+	uv run olypack/produce-scores.py
 
 test/final-probs.pdf: test/final-probs.tex test-materials
 	latexmk -cd -pdf $<
@@ -63,11 +63,10 @@ test/final-solns-encrypted.pdf: test/final-solns.pdf password password
 
 .PHONY: test-materials
 test-materials: olypack/produce-test.py data.yaml $(wildcard test/problems-*.tex) $(wildcard test/solutions-*.tex)
-	python3 $<
+	uv run $<
 
 output/receipt.mkd: data.yaml olypack/produce-receipts.py final-report/final-NO-SEND-report.tex packet/reviewers.txt
-	python3 olypack/produce-receipts.py
+	uv run olypack/produce-receipts.py
 
 output/receipt.html: output/receipt.mkd
-	python3 -c "import markdown" 2>/dev/null || (echo "Error: Python markdown module not installed. Please install with 'pip install markdown'." && exit 1)
-	python3 -m markdown $< > $@
+	uv run --with markdown python -m markdown $< > $@
