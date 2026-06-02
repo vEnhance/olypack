@@ -1,3 +1,10 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = [
+#   "pyyaml>=6.0",
+# ]
+# ///
+
 # Randomly shuffles the packet order for each subject and renames files to include the shortlist number.
 # Note: doesn't preserve comments in the yaml.
 import random

@@ -1,3 +1,11 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = [
+#   "jinja2>=3.1",
+#   "pyyaml>=6.0",
+# ]
+# ///
+
 from utils import all_problems, all_problems_with_ratings, chosen_problems, jinja_env, QUALITY_CUTOFF
 
 __version__ = "2024-02"

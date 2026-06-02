@@ -1,3 +1,11 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = [
+#   "jinja2>=3.1",
+#   "pyyaml>=6.0",
+# ]
+# ///
+
 from utils import chosen_problems, jinja_env
 
 env = jinja_env()
